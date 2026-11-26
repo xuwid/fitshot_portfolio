@@ -227,24 +227,74 @@ if (compare) {
   };
   const used = () => { sweeping = false; compare.classList.add("is-used"); };
 
+  // Keyboard: the (invisible) range input still works with the arrow keys.
   range.addEventListener("input", () => { used(); set(Number(range.value)); });
 
-  // Mouse: the handle becomes the cursor and the divider follows it.
-  compare.addEventListener("pointermove", (e) => {
+  const clamp = (v) => Math.min(100, Math.max(0, v));
+  const xToPct = (e) => {
     const r = compare.getBoundingClientRect();
-    const y = Math.min(r.height - 40, Math.max(40, e.clientY - r.top));
-    compare.style.setProperty("--knob-y", `${y}px`);
-    if (e.pointerType !== "mouse") return;
-    used();
-    moveTo(((e.clientX - r.left) / r.width) * 100);
+    return clamp(((e.clientX - r.left) / r.width) * 100);
+  };
+  const knobTo = (e) => {
+    const r = compare.getBoundingClientRect();
+    compare.style.setProperty("--knob-y", `${Math.min(r.height - 40, Math.max(40, e.clientY - r.top))}px`);
+  };
+
+  // Mouse: no click needed. The handle becomes the cursor and the divider follows it.
+  // Touch and pen: drag sideways anywhere on the photo, or tap where the divider should go.
+  // Vertical swipes still scroll the page (touch-action: pan-y), and cancel the drag.
+  let touchId = null;
+  let moved = false;     // the drag has started (the finger went sideways)
+  let scrolling = false; // the finger went up or down first: leave it to the page
+  let startX = 0, startY = 0;
+
+  compare.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") {
+      if (e.button === 0) compare.classList.add("is-down");
+      return;
+    }
+    touchId = e.pointerId;
+    moved = scrolling = false;
+    startX = e.clientX; startY = e.clientY;
   });
+
+  compare.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "mouse") {
+      knobTo(e);
+      used();
+      moveTo(xToPct(e));
+      return;
+    }
+    if (e.pointerId !== touchId || scrolling) return;
+    if (!moved) {
+      const dx = Math.abs(e.clientX - startX), dy = Math.abs(e.clientY - startY);
+      if (dx < 6 && dy < 6) return;
+      if (dy >= dx) { scrolling = true; return; }
+      moved = true;
+      used();
+      compare.classList.add("is-down");
+      try { compare.setPointerCapture(e.pointerId); } catch {}
+    }
+    knobTo(e);
+    set(xToPct(e));
+  });
+
+  const endTouch = (e, tapped) => {
+    if (e.pointerId !== touchId) return;
+    if (tapped && !moved && !scrolling) { used(); moveTo(xToPct(e)); }
+    touchId = null;
+    compare.classList.remove("is-down");
+  };
+  compare.addEventListener("pointerup", (e) => endTouch(e, true));
+  compare.addEventListener("pointercancel", (e) => endTouch(e, false));
+
   compare.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") compare.classList.add("is-hover"); });
-  compare.addEventListener("pointerleave", () => {
+  compare.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return;
     compare.classList.remove("is-hover", "is-down");
     compare.style.removeProperty("--knob-y");
   });
-  compare.addEventListener("pointerdown", () => compare.classList.add("is-down"));
-  window.addEventListener("pointerup", () => compare.classList.remove("is-down"));
+  window.addEventListener("pointerup", (e) => { if (e.pointerType === "mouse") compare.classList.remove("is-down"); });
 
   const EXAMPLES = {
     mara: {
