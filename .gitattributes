@@ -1,0 +1,8 @@
+# Text files keep LF in the repository; media stays untouched.
+* text=auto eol=lf
+*.mp4 binary
+*.gif binary
+*.jpg binary
+*.png binary
+*.webp binary
+*.woff2 binary

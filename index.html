@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitShot: catalog photos, dressed and checked</title>
+  <meta name="description" content="FitShot puts your garment on a model and checks every photo before you publish it. For small clothing brands that can't book a photoshoot for every collection.">
+  <meta name="theme-color" content="#2b35f5">
+  <link rel="preload" href="assets/fonts/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%232b35f5'/%3E%3Cpath d='M30 74V26h40v11H43v9h23v11H43v17z' fill='%23c8ff2e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Drawn marks, reused across the page -->
+  <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <polygon id="burst" points="50.00,0.00 57.29,8.64 67.10,3.02 71.00,13.63 82.14,11.70 82.17,23.00 93.30,25.00 89.47,35.64 99.24,41.32 92.00,50.00 99.24,58.68 89.47,64.36 93.30,75.00 82.17,77.00 82.14,88.30 71.00,86.37 67.10,96.98 57.29,91.36 50.00,100.00 42.71,91.36 32.90,96.98 29.00,86.37 17.86,88.30 17.83,77.00 6.70,75.00 10.53,64.36 0.76,58.68 8.00,50.00 0.76,41.32 10.53,35.64 6.70,25.00 17.83,23.00 17.86,11.70 29.00,13.63 32.90,3.02 42.71,8.64"/>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></symbol>
+      <symbol id="i-dash" viewBox="0 0 24 24"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5v5.5M12 15.6v1.4" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+      <symbol id="i-equals" viewBox="0 0 24 24"><path d="M4 8.5h16M4 15.5h16" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 9.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="top">
+    <a class="wordmark" href="#main" aria-label="FitShot, back to top">FitShot</a>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#example">Before &amp; after</a>
+      <a href="#how">How it works</a>
+      <a href="#checks">The checks</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#limits">Honest limits</a>
+    </nav>
+    <a class="btn btn-volt" href="#demo"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Watch the demo</a>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="mega">
+        <span class="mega-line">Dressed.</span>
+        <span class="mega-line">Checked.</span>
+      </h1>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-lede">Turn one flat garment photo into catalog photos of your models. <strong>FitShot checks every photo before you can publish it.</strong></p>
+          <div class="hero-actions">
+            <a class="btn btn-volt btn-big" href="#demo"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Watch the full demo</a>
+            <a class="text-link" href="#example">See a before and after<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+
+        <figure class="hero-video">
+          <div class="device">
+            <div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span>FitShot, Fitting room</span></div>
+            <video class="hero-loop" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-loop-poster.webp" aria-label="Silent loop of FitShot in use: choosing a photo, a garment and an AI model, then the checked result.">
+              <source src="assets/video/fitshot-hero-loop.mp4" type="video/mp4">
+            </video>
+            <button class="loop-toggle" type="button" aria-pressed="false" aria-label="Pause the video">
+              <svg class="ico i-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+              <svg class="ico i-play" aria-hidden="true"><use href="#i-play"/></svg>
+            </button>
+          </div>
+          <figcaption>A real run on a home PC, sped up. Every person shown is synthetic.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ RIBBONS ============ -->
+    <div class="ribbons" aria-hidden="true">
+      <div class="ribbon ribbon-cobalt" data-marquee>
+        <div class="ribbon-track">
+          <span>Every photo checked</span><svg class="star"><use href="#burst"/></svg>
+          <span>Garment</span><svg class="star"><use href="#burst"/></svg>
+          <span>Face</span><svg class="star"><use href="#burst"/></svg>
+          <span>Body</span><svg class="star"><use href="#burst"/></svg>
+          <span>Hands</span><svg class="star"><use href="#burst"/></svg>
+          <span>Skin tone</span><svg class="star"><use href="#burst"/></svg>
+        </div>
+      </div>
+      <div class="ribbon ribbon-volt" data-marquee data-reverse>
+        <div class="ribbon-track">
+          <span>No studio day</span><svg class="star"><use href="#burst"/></svg>
+          <span>Same face, every product</span><svg class="star"><use href="#burst"/></svg>
+          <span>Try it on yourself</span><svg class="star"><use href="#burst"/></svg>
+          <span>You make the final call</span><svg class="star"><use href="#burst"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ BEFORE / AFTER ============ -->
+    <section class="example" id="example" aria-labelledby="example-title">
+      <div class="compare-wrap">
+        <div class="compare" style="--pos: 50%">
+          <img class="compare-before" data-role="before" src="assets/img/mara-hoodie-before.webp" width="896" height="1152" alt="Before: Mara in a black zip hoodie.">
+          <img class="compare-after" data-role="after" src="assets/img/result-mara-stripe-tee.webp" width="896" height="1152" alt="After: Mara in the striped T-shirt, made by FitShot.">
+          <span class="compare-label compare-label-before" aria-hidden="true">Before</span>
+          <span class="compare-label compare-label-after" aria-hidden="true">After</span>
+          <span class="compare-line" aria-hidden="true"><span class="compare-knob"><svg class="knob-arrows" viewBox="0 0 40 20"><path d="M12 4 6 10l6 6M28 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></span></span>
+          <span class="compare-hint" aria-hidden="true"><span class="hint-fine">Move across the photo</span><span class="hint-touch">Drag to compare</span></span>
+          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+          <figure class="garment-chip">
+            <img data-role="garment" src="assets/img/garment-stripe-tee.webp" width="900" height="900" alt="The garment photo it started from: a striped T-shirt.">
+            <figcaption>Garment</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="example-copy">
+        <h2 id="example-title" class="section-title">Before.<br>After.</h2>
+        <p class="example-lede">Drag across the photo. The face, pose, hands and background stay exactly as they were. Only the clothes change.</p>
+
+        <div class="seg seg-ink" role="tablist" aria-label="Choose an example">
+          <button role="tab" aria-selected="true" data-ex="mara">Striped tee</button>
+          <button role="tab" aria-selected="false" tabindex="-1" data-ex="rohan">Navy tee</button>
+          <button role="tab" aria-selected="false" tabindex="-1" data-ex="aiko">Polka dress</button>
+        </div>
+
+        <div class="verdict-card" data-role="verdict">
+          <span class="burst burst-pass verdict-stamp" data-role="stamp"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg><span class="burst-word" data-role="stamp-word">Verified</span></span>
+          <p data-role="verdict-text"><strong>Verified.</strong> Garment, face, skin tone, body and hands all passed. Ready to publish.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY ============ -->
+    <section class="why" aria-labelledby="why-title">
+      <h2 id="why-title" class="why-title">Catalog photos<br>without the shoot</h2>
+
+      <div class="why-grid">
+        <div class="why-col why-left">
+          <div class="note">
+            <h3>One cast, every product</h3>
+            <p>Make your brand's people once. FitShot dresses the same faces in every garment, so the whole store looks like one shoot.</p>
+          </div>
+          <img class="why-small" src="assets/img/garment-olive-jacket.webp" width="900" height="900" loading="lazy" alt="Flat-lay photo of an olive cotton jacket.">
+          <div class="note">
+            <h3>No studio day</h3>
+            <p>One photoshoot per collection runs an estimated $500 to $3,000<a class="fn" href="#footnotes">*</a>. In the demo run, each accepted photo cost <strong>$0.004</strong>, retries included.</p>
+          </div>
+        </div>
+
+        <figure class="why-oval">
+          <img src="assets/img/portrait-mara.webp" width="896" height="1152" loading="lazy" alt="Portrait of Mara, one of the demo's synthetic brand models, in a plain white T-shirt.">
+          <span class="burst burst-volt price-burst"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg><span class="burst-word">$0.004 a photo<span class="burst-small">demo run</span></span></span>
+        </figure>
+
+        <div class="why-col why-right">
+          <img class="why-pill" src="assets/img/person-daniel.webp" width="800" height="1169" loading="lazy" alt="Daniel, a synthetic model, in a white T-shirt and grey trousers.">
+          <div class="note note-ruled">
+            <h3>Try it on yourself</h3>
+            <p>Upload one photo of yourself, head to at least hips, and try garments on it. The photo stays on the computer running FitShot, and you can delete it, with every look made from it, at any time.</p>
+          </div>
+          <div class="note note-ruled">
+            <h3>Nothing slips through</h3>
+            <p>Clear failures are retried with specific fixes. Photos it can't verify wait for you to approve, retry or reject.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEMO VIDEO ============ -->
+    <section class="demo" id="demo" aria-labelledby="demo-title">
+      <div class="thin-ribbon" data-marquee aria-hidden="true">
+        <div class="ribbon-track">
+          <span>Watch it work</span><svg class="star"><use href="#burst"/></svg>
+          <span>A real run on a home PC</span><svg class="star"><use href="#burst"/></svg>
+          <span>Captioned step by step</span><svg class="star"><use href="#burst"/></svg>
+        </div>
+      </div>
+
+      <div class="demo-inner">
+        <div class="demo-copy">
+          <h2 id="demo-title" class="demo-title">Watch<br>it work</h2>
+          <p>A screen recording of one full try-on: a photo goes in, then the garment, the AI model and the review. FitShot makes the photo and inspects it. The long generation wait plays at ten times speed.</p>
+          <div class="seg" role="tablist" aria-label="Choose a video">
+            <button role="tab" aria-selected="true" aria-controls="demo-video" data-src="assets/video/fitshot-walkthrough.mp4" data-poster="assets/img/app-result.webp" data-label="FitShot walkthrough: one real try-on, end to end">Walkthrough <span class="seg-time">1:19</span></button>
+            <button role="tab" aria-selected="false" aria-controls="demo-video" data-src="assets/video/fitshot-slideshow.mp4" data-poster="assets/img/app-review-queue.webp" data-label="FitShot slideshow: every screen in 23 steps" tabindex="-1">Every screen <span class="seg-time">1:47</span></button>
+          </div>
+        </div>
+        <div class="demo-player">
+          <video id="demo-video" controls muted preload="metadata" playsinline poster="assets/img/app-result.webp" aria-label="FitShot walkthrough: one real try-on, end to end">
+            <source src="assets/video/fitshot-walkthrough.mp4" type="video/mp4">
+            Your browser can't play this video. <a href="assets/video/fitshot-walkthrough.mp4">Download the walkthrough</a>.
+          </video>
+        </div>
+      </div>
+
+      <div class="thin-ribbon" data-marquee data-reverse aria-hidden="true">
+        <div class="ribbon-track">
+          <span>Every person shown is synthetic</span><svg class="star"><use href="#burst"/></svg>
+          <span>So is every garment</span><svg class="star"><use href="#burst"/></svg>
+          <span>The photos are real FitShot output</span><svg class="star"><use href="#burst"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <h2 id="how-title" class="section-title">Four steps.<br>One photo.</h2>
+
+      <div class="how-grid">
+        <ol class="steps" role="tablist" aria-label="Fitting room steps" aria-orientation="vertical">
+          <li><button role="tab" id="step-1" aria-selected="true" aria-controls="how-panel" data-shot="assets/img/app-person.webp" data-alt="The Fitting room's first step: choose a live photo, full body or half body, or one of the brand's people.">
+            <span class="step-n">1</span>
+            <span class="step-body"><strong>Choose who wears it</strong>
+            <span>Your own photo, full or half body, or one of your brand's people. FitShot checks a full-body photo really shows the whole body.</span></span>
+          </button></li>
+          <li><button role="tab" id="step-2" aria-selected="false" tabindex="-1" aria-controls="how-panel" data-shot="assets/img/app-garment.webp" data-alt="The garment step: upload a garment photo and choose upper body, jacket, lower body or dress.">
+            <span class="step-n">2</span>
+            <span class="step-body"><strong>Add the garment</strong>
+            <span>Drop in a photo and pick its type: top, jacket, trousers or dress. It tells a flat-lay from a photo of the garment being worn.</span></span>
+          </button></li>
+          <li><button role="tab" id="step-3" aria-selected="false" tabindex="-1" aria-controls="how-panel" data-shot="assets/img/app-ai-model.webp" data-alt="The AI model step: only models that are installed and checked appear, each with what it can dress.">
+            <span class="step-n">3</span>
+            <span class="step-body"><strong>Pick the AI model</strong>
+            <span>Only models that are installed and working appear. One that can't dress this garment is greyed out, and says why.</span></span>
+          </button></li>
+          <li><button role="tab" id="step-4" aria-selected="false" tabindex="-1" aria-controls="how-panel" data-shot="assets/img/app-result.webp" data-alt="The result: before and after side by side, with the Inspection card marked Verified.">
+            <span class="step-n">4</span>
+            <span class="step-body"><strong>Review, then try it on</strong>
+            <span>Check everything before it runs. The result comes back side by side with the original, with its Inspection card.</span></span>
+          </button></li>
+        </ol>
+
+        <figure class="browser" id="how-panel" role="tabpanel" aria-labelledby="step-1">
+          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/img/app-person.webp" width="1440" height="900" loading="lazy" alt="The Fitting room's first step: choose a live photo, full body or half body, or one of the brand's people.">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ INSPECTION ============ -->
+    <section class="checks" id="checks" aria-labelledby="checks-title">
+      <div class="checks-head">
+        <h2 id="checks-title" class="section-title">Every photo gets<br>an inspection</h2>
+        <p>Making a try-on photo is easy now. Knowing it's safe to publish is the hard part. FitShot checks each one and tells you in plain words.</p>
+      </div>
+
+      <div class="seg seg-ink" role="tablist" aria-label="Choose a photo to inspect">
+        <button role="tab" aria-selected="true" aria-controls="inspect" data-case="pass">Breton stripe tee</button>
+        <button role="tab" aria-selected="false" aria-controls="inspect" data-case="check" tabindex="-1">Red polka dress</button>
+      </div>
+
+      <div class="inspect" id="inspect" role="tabpanel" aria-live="polite">
+        <div class="inspect-photos">
+          <figure class="mat">
+            <img data-role="garment" src="assets/img/garment-stripe-tee.webp" width="900" height="900" loading="lazy" alt="The real product: a striped T-shirt, flat-lay.">
+            <figcaption>Real product</figcaption>
+          </figure>
+          <figure class="mat mat-tall">
+            <img data-role="result" src="assets/img/result-mara-stripe-tee.webp" width="896" height="1152" loading="lazy" alt="The generated photo: Mara wearing the striped T-shirt.">
+            <figcaption>Generated photo</figcaption>
+          </figure>
+        </div>
+
+        <article class="slip" aria-label="Inspection card">
+          <header class="slip-head">
+            <h3>Inspection</h3>
+          </header>
+          <div class="slip-top">
+            <div>
+              <p class="slip-sku" data-role="sku">UP-42HJT Front</p>
+              <p class="slip-summary" data-role="summary">All checks passed and this photo is ready to export. No logo was marked, so the logo wasn't checked.</p>
+            </div>
+            <span class="burst burst-pass slip-stamp" data-role="stamp"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg><span class="burst-word" data-role="stamp-word">Verified</span></span>
+          </div>
+          <ul class="slip-rows" data-role="rows"></ul>
+          <p class="slip-foot">Check limits are still being tuned, so use your own eye too.</p>
+        </article>
+      </div>
+
+      <p class="checks-after">Clear failures are retried automatically, up to three attempts. Anything uncertain waits in <strong>Review</strong>, where you approve, retry or reject it. Nothing uncertain is published quietly. And if you spot something it missed, tell it in your own words: FitShot turns your note into a check for that garment's future photos.</p>
+    </section>
+
+    <!-- ============ LOOKBOOK ============ -->
+    <section class="lookbook" id="lookbook" aria-labelledby="look-title">
+      <div class="look-head">
+        <h2 id="look-title" class="section-title">The<br>lookbook</h2>
+        <p>Real FitShot output. Press a photo to see the garment it started from. Every person and garment here is synthetic.</p>
+      </div>
+
+      <ul class="look-grid">
+        <li class="look">
+          <button class="look-photo" aria-pressed="false" aria-label="Breton stripe tee: show the garment it started from">
+            <img class="look-out" src="assets/img/result-mara-stripe-tee.webp" width="896" height="1152" loading="lazy" alt="Mara wearing the striped T-shirt.">
+            <img class="look-in" src="assets/img/garment-stripe-tee.webp" width="900" height="900" loading="lazy" alt="">
+            <span class="look-flip" aria-hidden="true"><svg class="ico"><use href="#i-swap"/></svg></span>
+          </button>
+          <div class="look-meta"><span class="look-name">Breton stripe tee</span><span class="tag tag-pass"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Verified</span></div>
+          <p class="look-sub">Flat-lay, on Mara, full body</p>
+        </li>
+        <li class="look">
+          <button class="look-photo" aria-pressed="false" aria-label="Navy crew tee: show the garment it started from">
+            <img class="look-out" src="assets/img/result-rohan-navy-tee.webp" width="832" height="1216" loading="lazy" alt="Rohan wearing a navy crew-neck T-shirt.">
+            <img class="look-in" src="assets/img/garment-navy-tee.webp" width="900" height="900" loading="lazy" alt="">
+            <span class="look-flip" aria-hidden="true"><svg class="ico"><use href="#i-swap"/></svg></span>
+          </button>
+          <div class="look-meta"><span class="look-name">Navy crew tee</span><span class="tag tag-pass"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Verified</span></div>
+          <p class="look-sub">Flat-lay, on Rohan, a built-in model</p>
+        </li>
+        <li class="look">
+          <button class="look-photo" aria-pressed="false" aria-label="Red polka dress: show the garment it started from">
+            <img class="look-out" src="assets/img/result-aiko-dress.webp" width="832" height="1216" loading="lazy" alt="Aiko wearing a red polka dot dress.">
+            <img class="look-in" src="assets/img/garment-polka-dress.webp" width="832" height="1152" loading="lazy" alt="">
+            <span class="look-flip" aria-hidden="true"><svg class="ico"><use href="#i-swap"/></svg></span>
+          </button>
+          <div class="look-meta"><span class="look-name">Red polka dress</span><span class="tag tag-check"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>Needs your check</span></div>
+          <p class="look-sub">Flat-lay, on Aiko. A detail may not match.</p>
+        </li>
+        <li class="look">
+          <button class="look-photo" aria-pressed="false" aria-label="Beige chinos: show the garment it started from">
+            <img class="look-out" src="assets/img/result-chinos.webp" width="896" height="1152" loading="lazy" alt="Mara wearing beige chinos with a black hoodie.">
+            <img class="look-in" src="assets/img/garment-beige-chinos.webp" width="832" height="1152" loading="lazy" alt="">
+            <span class="look-flip" aria-hidden="true"><svg class="ico"><use href="#i-swap"/></svg></span>
+          </button>
+          <div class="look-meta"><span class="look-name">Beige chinos</span><span class="tag tag-test">Test run</span></div>
+          <p class="look-sub">Trousers need a full-body photo</p>
+        </li>
+        <li class="look">
+          <button class="look-photo" aria-pressed="false" aria-label="Red polka dress on Mara: show the garment it started from">
+            <img class="look-out" src="assets/img/result-polka-dress.webp" width="896" height="1152" loading="lazy" alt="Mara wearing the red polka dot dress.">
+            <img class="look-in" src="assets/img/garment-polka-dress.webp" width="832" height="1152" loading="lazy" alt="">
+            <span class="look-flip" aria-hidden="true"><svg class="ico"><use href="#i-swap"/></svg></span>
+          </button>
+          <div class="look-meta"><span class="look-name">Red polka dress</span><span class="tag tag-test">Test run</span></div>
+          <p class="look-sub">The same dress, on a different person</p>
+        </li>
+        <li class="look">
+          <button class="look-photo" aria-pressed="false" aria-label="Navy tee from a worn photo: show the garment it started from">
+            <img class="look-out" src="assets/img/result-navy-tee-modelworn.webp" width="896" height="1152" loading="lazy" alt="Mara wearing a navy T-shirt taken from a photo of someone else wearing it.">
+            <img class="look-in" src="assets/img/garment-navy-tee-worn.webp" width="896" height="1152" loading="lazy" alt="">
+            <span class="look-flip" aria-hidden="true"><svg class="ico"><use href="#i-swap"/></svg></span>
+          </button>
+          <div class="look-meta"><span class="look-name">Navy tee, from a worn photo</span><span class="tag tag-test">Test run</span></div>
+          <p class="look-sub">No flat-lay? A photo of it being worn works too</p>
+        </li>
+      </ul>
+      <p class="look-note"><strong>Verified</strong> and <strong>Needs your check</strong> photos went through the full inspection. <strong>Test runs</strong> come from a benchmark that ran the local checks only, so they were never marked Verified.</p>
+    </section>
+
+    <!-- ============ CAST ============ -->
+    <section class="cast" aria-labelledby="cast-title">
+      <h2 id="cast-title" class="cast-title"><span>Your cast</span></h2>
+      <div class="cast-row">
+        <p class="cast-copy">Built-in people are your brand's models. Make them once, approve their photos, and dress them in every new piece. Each is marked full or half body, and half-body photos only wear tops and jackets, so FitShot never invents legs a photo doesn't show.</p>
+        <ul class="cast-list">
+          <li><img src="assets/img/person-aiko.webp" width="800" height="1169" loading="lazy" alt="Aiko, full body, white T-shirt and grey trousers."><span>Aiko</span></li>
+          <li><img src="assets/img/person-daniel.webp" width="800" height="1169" loading="lazy" alt="Daniel, full body, white T-shirt and grey trousers."><span>Daniel</span></li>
+          <li><img src="assets/img/person-mara.webp" width="800" height="1029" loading="lazy" alt="Mara, full body, white T-shirt and dark trousers."><span>Mara</span></li>
+          <li><img src="assets/img/person-rohan.webp" width="800" height="1169" loading="lazy" alt="Rohan, full body, white T-shirt and grey trousers."><span>Rohan</span></li>
+        </ul>
+      </div>
+      <p class="cast-note">Everyone here is synthetic, generated for the demo. Add your own people with their consent.</p>
+    </section>
+
+    <!-- ============ LIMITS ============ -->
+    <section class="limits" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" class="section-title">What it does.<br>What it doesn't.</h2>
+
+      <div class="limits-grid">
+        <div class="col-does">
+          <h3 class="col-head"><span class="mark mark-yes"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>It does</h3>
+          <ul class="ledger">
+            <li><strong>Dresses your people or you.</strong> Your brand's built-in models, or one photo of yourself.</li>
+            <li><strong>Tops, jackets, trousers and dresses.</strong> From a flat-lay, or from a photo of the garment being worn.</li>
+            <li><strong>Checks every photo.</strong> Garment color, pattern and logo, the face, skin tone, body and hands.</li>
+            <li><strong>Retries the clear failures.</strong> And sends the uncertain ones to you instead of publishing them.</li>
+            <li><strong>Shows the true cost.</strong> What each accepted photo really cost, retries included.</li>
+            <li><strong>Keeps your photos at home.</strong> It runs on a PC with an 8 GB graphics card. Nothing leaves it unless you pick an online model.</li>
+            <li><strong>Works from your phone.</strong> The same steps, with a bottom bar.</li>
+          </ul>
+        </div>
+
+        <div class="col-doesnt">
+          <h3 class="col-head"><span class="mark mark-no"><svg class="ico" aria-hidden="true"><use href="#i-cross"/></svg></span>It doesn't</h3>
+          <ul class="ledger">
+            <li><strong>Predict size or fit.</strong> It shows how a garment looks, not whether it fits a real body.</li>
+            <li><strong>Make the final call on doubtful photos.</strong> A person does. That's on purpose.</li>
+            <li><strong>Promise perfect checks.</strong> Its limits are still being tuned and haven't been measured on a labeled set yet.</li>
+            <li><strong>Pass anything on its own without the vision check.</strong> With the online vision review switched off, every photo waits for you.</li>
+            <li><strong>Work instantly.</strong> About a minute or more per photo on a home PC, and the PC running FitShot has to be on.</li>
+            <li><strong>Hide that it's AI.</strong> Exported photos are recorded as AI-generated.</li>
+          </ul>
+        </div>
+
+        <figure class="slips-fig">
+          <div class="slips-shot"><img src="assets/img/app-review-queue.webp" width="1440" height="900" loading="lazy" alt="FitShot's Review page: a red dress photo held back with a Needs your check sticker, and Approve, Retry and Reject buttons."></div>
+          <figcaption><strong>Where it slips.</strong> The try-on model sometimes gets a garment wrong, for example drawing a jacket open or leaving traces of a bulky hoodie under a slim top. The inspection usually flags it, and the photo waits in Review, like this dress, until a person approves, retries or rejects it. This is why a person stays in the loop.</figcaption>
+        </figure>
+
+        <figure class="phone-fig">
+          <img src="assets/img/app-phone.webp" width="390" height="844" loading="lazy" alt="FitShot on a phone: the Fitting room with Try on, Models, Results, Review and More in the bottom bar.">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ CLOSE ============ -->
+    <section class="close" aria-labelledby="close-title">
+      <h2 id="close-title" class="close-title">Your next drop,<br>checked.</h2>
+      <div class="close-actions">
+        <a class="btn btn-volt btn-big" href="#demo"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Watch the demo</a>
+        <a class="btn btn-line btn-big" href="https://github.com/abdullahhhomer/Fitshot" rel="noopener">See the project on GitHub<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="footnotes">
+    <span class="wordmark wordmark-sm">FitShot</span>
+    <p>* The $500 to $3,000 photoshoot figure is an unsourced estimate from the project brief, not a quote. The $0.004 figure is from the demo run's Costs page.</p>
+    <p>Every person and garment shown is synthetic (AI-generated). No real customer photos were used.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

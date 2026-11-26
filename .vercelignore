@@ -1,0 +1,4 @@
+# Only the site itself is deployed.
+docs/
+README.md
+.impeccable/

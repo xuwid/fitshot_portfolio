@@ -1,0 +1,9 @@
+# Local design-tool settings
+.impeccable/
+
+# Vercel CLI link
+.vercel/
+
+# OS files
+.DS_Store
+Thumbs.db
